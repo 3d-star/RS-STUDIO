@@ -1,45 +1,45 @@
 # Arav Arena
 
-Esports registration, point table aur poster app. Founder: **Joy**
+Esports registration, point table and poster app. Founder: **Joy**
 
 ## Files
-- `index.html`: app (browser mein kholo)
-- `arena-sheet-script.gs`: Google Sheet backend (sirf host ke liye)
+- `index.html`: app (open in a browser)
+- `arena-sheet-script.gs`: Google Sheet backend (for the host only)
 
-## Host setup (ek baar)
-1. Nayi Google Sheet banao.
-2. **Extensions → Apps Script** kholo, purana code hata kar `arena-sheet-script.gs` paste karo.
+## Host setup (one time)
+1. Create a new Google Sheet.
+2. Open **Extensions → Apps Script**, delete the old code and paste `arena-sheet-script.gs`.
 3. **Deploy → New deployment → Web app**. Execute as: **Me**, access: **Anyone**.
-4. Permission allow karo aur `/exec` wala URL copy karo.
-5. App ke **Profile** mein apna Sheet URL connect karo.
+4. Allow the permissions and copy the URL ending in `/exec`.
+5. Connect your Sheet URL in the app under **Profile**.
 6. **Profile → Arav Arena → Create arena**.
-7. **Copy invite code** karke members ko do.
+7. Tap **Copy invite code** and send it to your members.
 
-Script badalne par: **Deploy → Manage deployments → Edit → New version**.
+After changing the script: **Deploy → Manage deployments → Edit → New version**.
 
 ## Member join
-1. App kholo, naam aur number se profile banao.
+1. Open the app and create a profile with your name and number.
 2. **Profile → Arav Arena → Join with invite code**.
 
 ## Roles
-| Kaam | Admin | Moderator | Visitor |
+| Action | Admin | Moderator | Visitor |
 |---|---|---|---|
-| Tables dekhna | ✅ | ✅ | ✅ |
-| Table, registration, room banana | ✅ | ✅ | ❌ |
-| Room kholna | ✅ | ✅ | Room ID se |
+| View tables | ✅ | ✅ | ✅ |
+| Create tables, registrations, rooms | ✅ | ✅ | ❌ |
+| Open a room | ✅ | ✅ | With Room ID |
 | Delete | ✅ | ❌ | ❌ |
-| Role dena, member hatana | ✅ | ❌ | ❌ |
+| Assign roles, remove members | ✅ | ❌ | ❌ |
 
-Roles ke rules shared (synced) data par lagte hain. Visitor apne phone par local table bana sakta hai, par wo share nahi hoga.
+Role rules apply to shared (synced) data. A visitor can create local tables on their own phone, but these are not shared.
 
 ## Features
-- Screenshot se result scan (app OCR, ya Google API on/off)
-- Lobby screenshot save
-- Follow / subscribe task ka screenshot verify (internet chahiye, 100% pakka nahi)
-- Event page par team name ya slot number se search
+- Result scanning from screenshots (app OCR, with a Google API on/off switch)
+- Saved lobby screenshots
+- Screenshot verification for follow / subscribe tasks (needs internet, not 100% reliable)
+- Search by team name or slot number on the event page
 
-## Dhyan rakho
-- Invite code aur Sheet sirf bharose wale logon ko do.
-- Data share karne ke liye internet chahiye. Sync lagbhag har 25 second mein hota hai.
-- App ki file mein `CONFIG.sid` mein ek default backend ID likhi hai. File public karne se pehle use check karo.
-- Apna backup lete raho (Profile → Backup).
+## Important
+- Share the invite code and Sheet only with people you trust.
+- Sharing data needs internet. Sync runs about every 25 seconds.
+- The app file contains a default backend ID in `CONFIG.sid`. Check it before making the file public.
+- Back up regularly (Profile → Backup).
