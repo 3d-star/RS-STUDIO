@@ -6,29 +6,25 @@ Esports registration, point table and poster app. Founder: **Joy**
 - `index.html`: app (open in a browser)
 - `arena-sheet-script.gs`: Google Sheet backend (for the host only)
 
-## Host setup (one time)
-1. Create a new Google Sheet.
-2. Open **Extensions → Apps Script**, delete the old code and paste `arena-sheet-script.gs`.
-3. **Deploy → New deployment → Web app**. Execute as: **Me**, access: **Anyone**.
-4. Allow the permissions and copy the URL ending in `/exec`.
-5. Connect your Sheet URL in the app under **Profile**.
-6. **Profile → Arav Arena → Create arena**.
-7. Tap **Copy invite code** and send it to your members.
+## Backend setup (app owner only, one time)
+1. Paste `arena-sheet-script.gs` into the Sheet's Apps Script editor.
+2. Deploy as a **Web app** (Execute as: **Me**, access: **Anyone**).
+3. The deployment ID must match `CONFIG.sid` in `index.html`.
 
-After changing the script: **Deploy → Manage deployments → Edit → New version**.
-
-## Member join
-1. Open the app and create a profile with your name and number.
-2. **Profile → Arav Arena → Join with invite code**.
+## Arav Arena rooms
+- **Create room:** choose a name and password. The app gives a Room ID. You are the **Owner**.
+- **Join room:** enter the Room ID and password. You join as **Visitor** until the owner gives you a role.
+- You can create or join many rooms and switch between them under **My rooms**. Only tables and registrations created while a room is active are shared with it.
 
 ## Roles
-| Action | Admin | Moderator | Visitor |
-|---|---|---|---|
-| View tables | ✅ | ✅ | ✅ |
-| Create tables, registrations, rooms | ✅ | ✅ | ❌ |
-| Open a room | ✅ | ✅ | With Room ID |
-| Delete | ✅ | ❌ | ❌ |
-| Assign roles, remove members | ✅ | ❌ | ❌ |
+The person who creates the room is the **Owner**. Only the owner assigns roles.
+
+| Action | Owner | Admin | Moderator | Visitor |
+|---|---|---|---|---|
+| View tables | ✅ | ✅ | ✅ | ✅ |
+| Create tables, registrations, rooms | ✅ | ✅ | ✅ | ❌ |
+| Delete | ✅ | ✅ | ❌ | ❌ |
+| Assign roles, remove members | ✅ | ❌ | ❌ | ❌ |
 
 Role rules apply to shared (synced) data. A visitor can create local tables on their own phone, but these are not shared.
 
