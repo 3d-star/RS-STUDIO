@@ -477,7 +477,7 @@ th{color:#8fb8ff}
 // Example: contactLabel:'Message us on WhatsApp', contactUrl:'https://wa.me/91XXXXXXXXXX'
 const CONFIG={contactLabel:'',contactUrl:'',
 // Paste your Apps Script ID here (the long text between /s/ and /exec in your Sheet URL). Registration links become much shorter.
-sid:'AKfycbwnOQ3VysdXfZNbi3IXw0qCSRrnw36HOQeVAz-0B_fnNsSdfLAMsnqvpV8LTU_9quyyUw'};
+sid:'AKfycbzSnBD6sxAWmbK9VC9zP8IwtkiYxOhqNS5wyEjgSl7CM7LFfNGUckCgOhKA6PmbOlM'};
 
 const MAXPOS=60;
 const PRESETS={bgmi:{label:'BGMI / PUBG Mobile',pts:[10,6,5,4,3,2,1,1]},ff:{label:'Free Fire',pts:[12,9,8,7,6,5,4,3,2,1]}};
@@ -570,6 +570,8 @@ function busyWrap(el,f){return function(e){
   if(r&&typeof r.then==='function'){el._busy=true;el.classList.add('busy');el.setAttribute('aria-busy','true');const done=()=>{el._busy=false;el.classList.remove('busy');el.removeAttribute('aria-busy')};r.then(done,done)}
   return r}}
 try{document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('.btn.primary,.btn.danger');if(b&&navigator.vibrate)try{navigator.vibrate(8)}catch(x){}},true)}catch(e){}
+/* drop a saved connection that points to an earlier deployment of the built-in backend */
+try{if(/AKfycb(xZYAqvhU|xajM3aYK|wnOQ3Vys)/.test(localStorage.getItem('ts_sheet')||''))localStorage.removeItem('ts_sheet')}catch(e){}
 function h(tag,props,...kids){
   const el=document.createElement(tag);
   if(props)for(const k in props){
