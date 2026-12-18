@@ -6867,7 +6867,9 @@ const staff=()=>!!A&&A.role!=='visitor',boss=()=>!!A&&(A.role==='owner'||A.role=
 const hash=s=>{let x=5381;for(let i=0;i<s.length;i++)x=(x*33^s.charCodeAt(i))|0;return s.length+':'+x};
 const URL_=()=>'https://script.google.com/macros/s/'+CONFIG.sid+'/exec';
 async function call(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});let j;try{j=await r.json()}catch(e){throw new Error('Backend did not answer. Deploy the new sheet script.')}if(!j.ok){const x=new Error(j.err||'Request failed');x.gone=j.gone;throw x}return j}
-const req=(a,o)=>call(URL_(),Object.assign({a,rid:A.rid,mid:A.mid,key:A.key},o));
+const base=()=>{const u=sheetBase();return SHEETRE.test(u||'')?u:URL_()};
+const roomCode=()=>{const m=/\/s\/([\w-]+)\/exec/.exec(A.url||'');return A.rid+(m&&m[1]!==CONFIG.sid?'.'+m[1]:'')};
+const req=(a,o)=>call(A.url||URL_(),Object.assign({a,rid:A.rid,mid:A.mid,key:A.key},o));
 const mine=()=>get('aa_rooms')||[];
 const save=()=>{if(!A)return;set('aa_room',A);set('aa_rooms',[A,...mine().filter(x=>x.rid!==A.rid)])};
 const drop=()=>{set('aa_rooms',mine().filter(x=>x.rid!==A.rid));A=null;members=[];localStorage.removeItem('aa_room')};
@@ -6905,15 +6907,18 @@ async function sync(loud){
 const input=(ph,v,type)=>h('input',{type:type||'text',placeholder:ph,value:v||'',maxlength:'300'});
 const btn=(t,fn,c)=>h('button',{type:'button',class:'btn wide '+(c||'ghost'),style:'margin-top:8px',onclick:fn},t);
 async function guard(f){try{await f()}catch(e){toast(e.message,'err')}}
-function start(res){save();A={rid:res.rid,mid:res.mid,key:res.key,role:res.role,name:res.name,since:Date.now(),rev:{},sum:{}};save();set('aa_active','arena');draw();sync()}
-async function send(body){try{return await call(URL_(),Object.assign({name:U.name,phone:U.phone},body))}catch(e){throw e.gone?new Error('The backend still has the old script. Deploy the new version.'):e}}
+function start(res,url){save();A={url,rid:res.rid,mid:res.mid,key:res.key,role:res.role,name:res.name,since:Date.now(),rev:{},sum:{}};save();set('aa_active','arena');draw();sync()}
+async function send(body,url){try{return await call(url,Object.assign({name:U.name,phone:U.phone},body))}catch(e){throw e.gone?new Error('The backend still has the old script. Deploy the new version.'):e}}
 async function ask2(title,a,al,b,bl,ok){const v=await modal({title,body:[h('label',null,al,a),h('label',null,bl,b)],actions:[{label:'Cancel',value:null},{label:ok,kind:'primary',value:()=>[a.value.trim(),b.value.trim()]}]});return v}
 async function create(){if(busy){toast('Sync is running, try again','err');return}const v=await ask2('Create room',input('e.g. Night scrims'),'Room name',input('At least 4 characters'),'Password','Create');if(!v)return;
-  await guard(async()=>{const res=await send({a:'ar_new',room:v[0],pass:v[1]});start(res);A.pass=v[1];save();draw();share()})}
+  await guard(async()=>{const url=base(),res=await send({a:'ar_new',room:v[0],pass:v[1]},url);start(res,url);A.pass=v[1];save();draw();share()})}
 async function join(){if(busy){toast('Sync is running, try again','err');return}const v=await ask2('Join room',input('Room ID'),'Room ID',input('Password'),'Password','Join');if(!v)return;
-  if(mine().some(x=>x.rid===v[0].toUpperCase())){use(v[0].toUpperCase());return}
-  await guard(async()=>start(await send({a:'ar_join',rid:v[0].toUpperCase(),pass:v[1]})))}
-function share(){const t=A.name+'\nRoom ID: '+A.rid+(A.pass?'\nPassword: '+A.pass:'');modal({title:'Share room',body:[h('p',{text:'Room ID: '+A.rid}),A.pass?h('p',{text:'Password: '+A.pass}):null],actions:[{label:'Close',value:null},{label:'Copy',kind:'primary',value:()=>{copy(t);return true}}]})}
+  const dot=v[0].indexOf('.'),rid=(dot<0?v[0]:v[0].slice(0,dot)).toUpperCase(),sid=dot<0?'':v[0].slice(dot+1);
+  if(sid&&!/^[\w-]+$/.test(sid)){toast('This room ID is not valid','err');return}
+  if(mine().some(x=>x.rid===rid)){use(rid);return}
+  const url=sid?'https://script.google.com/macros/s/'+sid+'/exec':URL_();
+  await guard(async()=>start(await send({a:'ar_join',rid,pass:v[1]},url),url))}
+function share(){const id=roomCode(),t=A.name+'\nRoom ID: '+id+(A.pass?'\nPassword: '+A.pass:'');modal({title:'Share room',body:[h('p',{style:'word-break:break-all',text:'Room ID: '+id}),A.pass?h('p',{text:'Password: '+A.pass}):null],actions:[{label:'Close',value:null},{label:'Copy',kind:'primary',value:()=>{copy(t);return true}}]})}
 const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Copied','ok')}catch(e){modal({title:'Copy this',body:h('textarea',{rows:'4'},t),actions:[{label:'Close',value:null}]})}};
 function draw(){
   if(!root)return;const kids=[h('div',{class:'mxhead'},h('button',{type:'button',class:'mxr',onclick:()=>{root.remove();root=null;render()}},'\u2039'),h('b',{style:'font-size:18px',text:A?A.name:'Arav Arena'}))];
